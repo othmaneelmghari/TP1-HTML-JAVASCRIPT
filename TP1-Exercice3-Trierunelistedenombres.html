@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tri de Liste</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .resultat-box { font-weight: bold; color: blue; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Trier une liste de nombres</h2>
+    
+    <p>Liste de départ : [15, 3, 22, 1, 8, 40]</p>
+    <button onclick="afficherTri()">Lancer le tri</button>
+    
+    <div id="zoneTri" class="resultat-box"></div>
+
+    <script>
+        function trier(liste) {
+            return liste.sort(function(a, b) {
+                return a - b;
+            });
+        }
+
+        function afficherTri() {
+            var maListe = [15, 3, 22, 1, 8, 40];
+            var listeTriee = trier(maListe);
+            
+            document.getElementById("zoneTri").innerHTML = "Liste triée : " + listeTriee.join(", ");
+        }
+    </script>
+</body>
+</html>

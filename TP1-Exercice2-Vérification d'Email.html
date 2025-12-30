@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Validation Email</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Vérification d'Email</h2>
+    
+    <label>Entrez votre email :</label>
+    <input type="text" id="emailInput">
+    <button onclick="valider()">Vérifier</button>
+    
+    <p id="resultat"></p>
+
+    <script>
+        function valider() {
+            var email = document.getElementById("emailInput").value;
+            var affichage = document.getElementById("resultat");
+
+            var positionArobase = email.indexOf("@");
+            
+            var positionPoint = email.indexOf(".", positionArobase);
+
+            if (positionArobase > 0 && positionPoint > positionArobase + 1) {
+                affichage.innerHTML = "L'email est valide.";
+                affichage.className = "success";
+            } else {
+                affichage.innerHTML = "L'email est invalide.";
+                affichage.className = "error";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Premier QCM en JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.5; }
+        .bloc-question { background-color: #f9f9f9; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; }
+        h1 { color: navy; }
+        .boutons { margin-top: 20px; }
+        button { padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>QCM</h1>
+
+    <form id="monFormulaire">
+        
+        <div class="bloc-question">
+            <p>1. Quelle est la capitale du Maroc ?</p>
+            <input type="radio" name="q1" value="Casablanca"> Casablanca<br>
+            <input type="radio" name="q1" value="Rabat" id="correct1"> Rabat<br>
+            <input type="radio" name="q1" value="Marrakech"> Marrakech
+        </div>
+
+        <div class="bloc-question">
+            <p>2. Le HTML sert à créer :</p>
+            <input type="radio" name="q2" value="Structure" id="correct2"> La structure d'une page<br>
+            <input type="radio" name="q2" value="Design"> Le design<br>
+            <input type="radio" name="q2" value="Calcul"> Des calculs complexes
+        </div>
+
+        <div class="bloc-question">
+            <p>3. Cochez les couleurs primaires (2 choix) :</p>
+            <input type="checkbox" name="q3" id="q3a"> Rouge (Juste)<br>
+            <input type="checkbox" name="q3" id="q3b"> Vert<br>
+            <input type="checkbox" name="q3" id="q3c"> Bleu (Juste)
+        </div>
+
+        <div class="bloc-question">
+            <p>4. Quels sont des langages web ?</p>
+            <input type="checkbox" name="q4" id="q4a"> JavaScript (Juste)<br>
+            <input type="checkbox" name="q4" id="q4b"> PHP (Juste)<br>
+            <input type="checkbox" name="q4" id="q4c"> Windows
+        </div>
+
+        <div class="bloc-question">
+            <p>5. Quels outils sont des navigateurs ?</p>
+            <input type="checkbox" name="q5" id="q5a"> Chrome (Juste)<br>
+            <input type="checkbox" name="q5" id="q5b"> Firefox (Juste)<br>
+            <input type="checkbox" name="q5" id="q5c"> Photoshop
+        </div>
+
+        <div class="boutons">
+            <button type="reset">Initialiser le QCM</button>
+
+            <button type="button" onclick="afficherLeCorrige()">Afficher le corrigé</button>
+
+            <button type="button" onclick="calculerResultat()">Afficher le résultat</button>
+        </div>
+    </form>
+
+    <script>
+       
+        function afficherLeCorrige() {
+            let fenetreCorrige = window.open("", "_blank", "width=400,height=400");
+            
+            let contenu = "<h2>Correction du Test</h2>";
+            contenu += "<p>Question 1 : <span style='color:green; text-decoration:underline;'>Rabat</span></p>";
+            contenu += "<p>Question 2 : <span style='color:green; text-decoration:underline;'>La structure</span></p>";
+            contenu += "<p>Question 3 : <span style='color:green; text-decoration:underline;'>Rouge et Bleu</span></p>";
+            contenu += "<p>Question 4 : <span style='color:green; text-decoration:underline;'>JavaScript et PHP</span></p>";
+            contenu += "<p>Question 5 : <span style='color:green; text-decoration:underline;'>Chrome et Firefox</span></p>";
+            
+            fenetreCorrige.document.write(contenu);
+        }
+
+        
+        function calculerResultat() {
+            let fenetreResultat = window.open("", "_blank", "width=400,height=400");
+            let texte = "<h2>Vos Résultats</h2>";
+
+            
+            if (document.getElementById('correct1').checked) {
+                texte += "<p>Question 1 : Correcte</p>";
+            } else {
+                texte += "<p>Question 1 : Incorrecte</p>";
+            }
+
+            
+            if (document.getElementById('correct2').checked) {
+                texte += "<p>Question 2 : Correcte</p>";
+            } else {
+                texte += "<p>Question 2 : Incorrecte</p>";
+            }
+
+            
+            if (document.getElementById('q3a').checked && document.getElementById('q3c').checked && !document.getElementById('q3b').checked) {
+                texte += "<p>Question 3 : Correcte</p>";
+            } else {
+                texte += "<p>Question 3 : Incorrecte</p>";
+            }
+
+            
+            if (document.getElementById('q4a').checked && document.getElementById('q4b').checked && !document.getElementById('q4c').checked) {
+                texte += "<p>Question 4 : Correcte</p>";
+            } else {
+                texte += "<p>Question 4 : Incorrecte</p>";
+            }
+
+            
+            if (document.getElementById('q5a').checked && document.getElementById('q5b').checked && !document.getElementById('q5c').checked) {
+                texte += "<p>Question 5 : Correcte</p>";
+            } else {
+                texte += "<p>Question 5 : Incorrecte</p>";
+            }
+
+            fenetreResultat.document.write(texte);
+        }
+    </script>
+
+</body>
+</html>

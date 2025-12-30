@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        input { width: 60px; margin-bottom: 5px; }
+        .result { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h3>Entrer les temps :</h3>
+    Heure(s): <input type="number" id="h1"> 
+    Minute(s): <input type="number" id="m1"> 
+    Seconde(s): <input type="number" id="s1"><br>
+    
+    Heure(s): <input type="number" id="h2"> 
+    Minute(s): <input type="number" id="m2"> 
+    Seconde(s): <input type="number" id="s2"><br>
+    
+    Heure(s): <input type="number" id="h3"> 
+    Minute(s): <input type="number" id="m3"> 
+    Seconde(s): <input type="number" id="s3"><br>
+
+    <h4>Total des trois temps :</h4>
+    Jour(s): <input type="text" id="resJ" readonly class="result">
+    Heure(s): <input type="text" id="resH" readonly class="result">
+    Minute(s): <input type="text" id="resM" readonly class="result">
+    Seconde(s): <input type="text" id="resS" readonly class="result"><br><br>
+
+    <button onclick="calculerSomme()">Somme</button>
+    <button onclick="effacer()">Effacer</button>
+
+    <script>
+        function calculerSomme() {
+            let totalSec = 0;
+            for(let i=1; i<=3; i++) {
+                let h = parseInt(document.getElementById("h"+i).value) || 0;
+                let m = parseInt(document.getElementById("m"+i).value) || 0;
+                let s = parseInt(document.getElementById("s"+i).value) || 0;
+                totalSec += (h * 3600) + (m * 60) + s;
+            }
+
+            let j = Math.floor(totalSec / 86400);
+            totalSec %= 86400;
+            let h = Math.floor(totalSec / 3600);
+            totalSec %= 3600;
+            let m = Math.floor(totalSec / 60);
+            let s = totalSec % 60;
+
+            document.getElementById("resJ").value = j;
+            document.getElementById("resH").value = h;
+            document.getElementById("resM").value = m;
+            document.getElementById("resS").value = s;
+        }
+
+        function effacer() {
+            let inputs = document.getElementsByTagName("input");
+            for(let i=0; i<inputs.length; i++) inputs[i].value = "";
+        }
+    </script>
+</body>
+</html>
